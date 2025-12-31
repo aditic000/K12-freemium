@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JoVE K12 - Science Videos for Schools</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1a1a2e;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 60px;
+            background: white;
+            border-bottom: 1px solid #f0f0f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4b5563;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn-secondary {
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #4b5563;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            background: #2563eb;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-content .tag {
+            font-size: 11px;
+            font-weight: 600;
+            color: #2563eb;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
+
+        .hero-content h1 {
+            font-size: 38px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            color: #1a1a2e;
+        }
+
+        .hero-content .subtext {
+            font-size: 16px;
+            color: #4b5563;
+            margin-bottom: 10px;
+        }
+
+        .hero-content .highlight {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 24px;
+        }
+
+        .hero-cta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .hero-cta .btn-primary {
+            padding: 14px 28px;
+            font-size: 15px;
+        }
+
+        .trust-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .trust-avatars {
+            display: flex;
+        }
+
+        .trust-avatars span {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            border: 2px solid white;
+            margin-left: -8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+        }
+
+        .trust-avatars span:first-child {
+            margin-left: 0;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 360px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .hero-image-placeholder {
+            width: 100%;
+            max-width: 360px;
+            height: 260px;
+            background: linear-gradient(145deg, #e0f2fe 0%, #bae6fd 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+        }
+
+        /* Video Preview Section */
+        .video-preview {
+            background: #f8fafc;
+            padding: 50px 40px;
+        }
+
+        .video-preview-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .video-preview h2 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+
+        .video-thumb {
+            height: 100px;
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .video-thumb::after {
+            content: "▶";
+            width: 32px;
+            height: 32px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #2563eb;
+        }
+
+        .video-card-content {
+            padding: 12px;
+        }
+
+        .video-card-content h4 {
+            font-size: 12px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .video-card-content p {
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 50px 40px;
+            background: white;
+        }
+
+        .stats-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stats-inner h2 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .stat-item .number {
+            font-size: 42px;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .stat-item .label {
+            font-size: 13px;
+            color: #4b5563;
+            margin-top: 4px;
+        }
+
+        .logos {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            align-items: center;
+            opacity: 0.6;
+            margin-top: 30px;
+        }
+
+        .logos span {
+            font-size: 14px;
+            font-weight: 600;
+            color: #6b7280;
+        }
+
+        /* Video Types Section */
+        .video-types {
+            padding: 60px 40px;
+            background: #f8fafc;
+        }
+
+        .video-types-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header .tag {
+            font-size: 11px;
+            font-weight: 600;
+            color: #2563eb;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            font-size: 15px;
+            color: #6b7280;
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .type-card {
+            background: white;
+            border-radius: 10px;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .type-card .icon {
+            width: 50px;
+            height: 50px;
+            background: #eff6ff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+            font-size: 24px;
+        }
+
+        .type-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+
+        .type-card p {
+            font-size: 12px;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        /* Why Switch Section */
+        .why-switch {
+            padding: 60px 40px;
+            background: white;
+        }
+
+        .why-switch-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 0.7fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .why-switch-image {
+            max-width: 280px;
+        }
+
+        .why-switch-image-placeholder {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(145deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+        }
+
+        .why-switch-content .tag {
+            font-size: 11px;
+            font-weight: 600;
+            color: #2563eb;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        .why-switch-content h2 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .why-switch-content > p {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+
+        .benefits-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .benefit-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .benefit-check {
+            width: 20px;
+            height: 20px;
+            background: #dbeafe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+            font-size: 10px;
+            color: #2563eb;
+        }
+
+        .benefit-row span {
+            font-size: 14px;
+            color: #374151;
+        }
+
+        .benefit-row strong {
+            color: #1a1a2e;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 60px 40px;
+            background: #f8fafc;
+        }
+
+        .features-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 0.7fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .features-content .tag {
+            font-size: 11px;
+            font-weight: 600;
+            color: #2563eb;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        .features-content h2 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 24px;
+            line-height: 1.3;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .feature-icon {
+            width: 36px;
+            height: 36px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+
+        .feature-item h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 2px;
+        }
+
+        .feature-item p {
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+        .features-image {
+            display: flex;
+            justify-content: center;
+        }
+
+        .features-image-placeholder {
+            width: 100%;
+            max-width: 260px;
+            height: 200px;
+            background: linear-gradient(145deg, #e0e7ff 0%, #c7d2fe 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 60px 40px;
+            background: white;
+        }
+
+        .testimonials-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonials-inner .section-header {
+            margin-bottom: 30px;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .testimonial-card {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 24px;
+        }
+
+        .testimonial-card .quote {
+            font-size: 13px;
+            color: #374151;
+            line-height: 1.6;
+            margin-bottom: 16px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .testimonial-author .avatar {
+            width: 36px;
+            height: 36px;
+            background: #e5e7eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .testimonial-author .info h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .testimonial-author .info p {
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        }
+
+        .cta-inner {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-inner h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .cta-inner p {
+            font-size: 15px;
+            opacity: 0.9;
+            margin-bottom: 24px;
+        }
+
+        .cta-inner .btn-white {
+            display: inline-block;
+            padding: 14px 32px;
+            background: white;
+            color: #2563eb;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .cta-inner .btn-white:hover {
+            background: #f0f0f0;
+        }
+
+        .cta-inner .note {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 12px;
+        }
+
+        /* Articles Section */
+        .articles {
+            padding: 60px 40px;
+            background: white;
+        }
+
+        .articles-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .article-card {
+            background: #f8fafc;
+            border-radius: 10px;
+            overflow: hidden;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .article-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        .article-thumb {
+            height: 140px;
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        }
+
+        .article-thumb-1 {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        }
+
+        .article-thumb-2 {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        }
+
+        .article-thumb-3 {
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+        }
+
+        .article-content {
+            padding: 18px;
+        }
+
+        .article-content h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .article-content p {
+            font-size: 12px;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        .articles-cta {
+            text-align: center;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .btn-outline:hover {
+            background: #eff6ff;
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 60px 40px;
+            background: #f8fafc;
+        }
+
+        .faq-inner {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .faq-inner .section-header {
+            margin-bottom: 30px;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .faq-item h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a2e;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-item h3::after {
+            content: "+";
+            font-size: 18px;
+            color: #6b7280;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 40px;
+            background: #1a1a2e;
+            color: white;
+        }
+
+        .footer-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav {
+                padding: 16px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 40px 20px;
+                text-align: center;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .hero-content h1 {
+                font-size: 28px;
+            }
+
+            .hero-cta {
+                justify-content: center;
+            }
+
+            .trust-line {
+                justify-content: center;
+            }
+
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .types-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .why-switch-inner,
+            .features-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .why-switch-image,
+            .features-image {
+                order: -1;
+                margin: 0 auto;
+            }
+
+            .benefits-list {
+                text-align: left;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="logo">jove</div>
+        <ul class="nav-links">
+            <li><a href="#">Science Videos</a></li>
+            <li><a href="#">Solutions</a></li>
+            <li><a href="#">Features</a></li>
+            <li><a href="#">Standards</a></li>
+            <li><a href="#">Blog</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <a href="#" class="btn-secondary">Sign in</a>
+            <a href="#" class="btn-primary">Get Free Videos</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="tag">JoVE K12</div>
+            <h1>Bring Science to Life with Interactive Videos</h1>
+            <p class="subtext">20,000+ videos aligned to NGSS, state, and AP standards. Ready for your classroom tomorrow.</p>
+            <p class="highlight">Free previews on all videos. Unlock 5 full videos with a free account.</p>
+            <div class="hero-cta">
+                <a href="#" class="btn-primary">Get Free Videos</a>
+            </div>
+            <div class="trust-line">
+                <div class="trust-avatars">
+                    <span>👩</span>
+                    <span>👨</span>
+                    <span>👩</span>
+                    <span>👨</span>
+                </div>
+                <span>Trusted by <strong>1000+ teachers</strong></span>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-image-placeholder">👩‍🏫</div>
+        </div>
+    </section>
+
+    <!-- Video Preview Section -->
+    <section class="video-preview">
+        <div class="video-preview-inner">
+            <h2>Popular Videos This Week</h2>
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumb"></div>
+                    <div class="video-card-content">
+                        <h4>Cell Division</h4>
+                        <p>High School Biology</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumb"></div>
+                    <div class="video-card-content">
+                        <h4>Chemical Reactions</h4>
+                        <p>Middle School Chemistry</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumb"></div>
+                    <div class="video-card-content">
+                        <h4>Newton's Laws</h4>
+                        <p>High School Physics</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumb"></div>
+                    <div class="video-card-content">
+                        <h4>Photosynthesis</h4>
+                        <p>Middle School Biology</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-inner">
+            <h2>Why Teachers Rely on JoVE</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="number">85%</div>
+                    <div class="label">students prefer JoVE to textbooks</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">96%</div>
+                    <div class="label">improved comprehension</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">85%</div>
+                    <div class="label">teachers save prep time</div>
+                </div>
+            </div>
+            <div class="logos">
+                <span>West Islip</span>
+                <span>TJHSST</span>
+                <span>NUSD</span>
+                <span>Fairfax</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Types Section -->
+    <section class="video-types">
+        <div class="video-types-inner">
+            <div class="section-header">
+                <div class="tag">What's Inside</div>
+                <h2>Videos for All STEM Learning Needs</h2>
+                <p>Everything you need to teach science effectively</p>
+            </div>
+            <div class="types-grid">
+                <div class="type-card">
+                    <div class="icon">🎬</div>
+                    <h3>Animated Shorts</h3>
+                    <p>2 to 3 minute videos that explain tough concepts simply</p>
+                </div>
+                <div class="type-card">
+                    <div class="icon">🔬</div>
+                    <h3>Lab Activities</h3>
+                    <p>Safety, procedures, and protocols for every lab</p>
+                </div>
+                <div class="type-card">
+                    <div class="icon">🧪</div>
+                    <h3>Experiments</h3>
+                    <p>Real scientists showing theory in action</p>
+                </div>
+                <div class="type-card">
+                    <div class="icon">📚</div>
+                    <h3>Textbook Aligned</h3>
+                    <p>Mapped to your curriculum, ready to use</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Switch Section -->
+    <section class="why-switch">
+        <div class="why-switch-inner">
+            <div class="why-switch-image">
+                <div class="why-switch-image-placeholder">📖</div>
+            </div>
+            <div class="why-switch-content">
+                <div class="tag">Why Teachers Switch</div>
+                <h2>Prep less. Teach more. Engage every student.</h2>
+                <p>Videos mapped to NGSS, state, and AP standards. Use them tomorrow.</p>
+                <div class="benefits-list">
+                    <div class="benefit-row">
+                        <div class="benefit-check">✓</div>
+                        <span><strong>Save 3+ hours weekly</strong> on lesson prep</span>
+                    </div>
+                    <div class="benefit-row">
+                        <div class="benefit-check">✓</div>
+                        <span><strong>Works in 15+ languages</strong> for every learner</span>
+                    </div>
+                    <div class="benefit-row">
+                        <div class="benefit-check">✓</div>
+                        <span><strong>AI tools</strong> for lesson plans and worksheets</span>
+                    </div>
+                </div>
+                <a href="#" class="btn-primary">Get Free Videos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="features-inner">
+            <div class="features-content">
+                <div class="tag">Built for Teachers</div>
+                <h2>Everything You Need in One Place</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">🤖</div>
+                        <div>
+                            <h4>AI Lesson Plans</h4>
+                            <p>Generate in seconds</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📋</div>
+                        <div>
+                            <h4>Ready Quizzes</h4>
+                            <p>2000+ auto graded</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📝</div>
+                        <div>
+                            <h4>Custom Playlists</h4>
+                            <p>Build and share</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔗</div>
+                        <div>
+                            <h4>LMS Integration</h4>
+                            <p>Google, Canvas, Schoology</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="features-image">
+                <div class="features-image-placeholder">⚙️</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="testimonials-inner">
+            <div class="section-header">
+                <div class="tag">From Teachers</div>
+                <h2>Here's Why Teachers Love Us</h2>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="quote">"There is really no learning curve. The videos are easy to use, teach materials in depth, and are particularly good for visual learners."</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">👨</div>
+                        <div class="info">
+                            <h4>John Siefert</h4>
+                            <p>Science Teacher, Conrad Weiser High School</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">"The videos look very sleek and are scientifically accurate. Ideal for a quick recap or revision ahead of exams."</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">👩</div>
+                        <div class="info">
+                            <h4>Caroline Pellet-Many</h4>
+                            <p>Lecturer, Royal Veterinary College</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">"Extremely useful for remote teaching. There's something for everyone, all types of learners."</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">👨</div>
+                        <div class="info">
+                            <h4>Peter Ronai</h4>
+                            <p>Professor, Sacred Heart University</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-inner">
+            <h2>Start Teaching with JoVE Today</h2>
+            <p>Get 5 free videos. No credit card required. See why 1000+ teachers made the switch.</p>
+            <a href="#" class="btn-white">Get Free Videos</a>
+            <p class="note">Site licenses start at $2 per student</p>
+        </div>
+    </section>
+
+    <!-- Articles Section -->
+    <section class="articles">
+        <div class="articles-inner">
+            <div class="section-header">
+                <div class="tag">From the Blog</div>
+                <h2>Articles from JoVE</h2>
+                <p>Tips and resources to help you teach science better</p>
+            </div>
+            <div class="articles-grid">
+                <a href="#" class="article-card">
+                    <div class="article-thumb article-thumb-1"></div>
+                    <div class="article-content">
+                        <h4>Mass vs Weight: Understanding the Difference in Middle School Science</h4>
+                        <p>Help students grasp the key distinction between these commonly confused concepts.</p>
+                    </div>
+                </a>
+                <a href="#" class="article-card">
+                    <div class="article-thumb article-thumb-2"></div>
+                    <div class="article-content">
+                        <h4>The Role of Acids and Bases in Chemistry: Hands-On Experiments</h4>
+                        <p>Practical experiments that make chemistry tangible for high schoolers.</p>
+                    </div>
+                </a>
+                <a href="#" class="article-card">
+                    <div class="article-thumb article-thumb-3"></div>
+                    <div class="article-content">
+                        <h4>5 Fun Science Lab Activities for High School Students</h4>
+                        <p>Engaging experiments that bring scientific concepts to life.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="articles-cta">
+                <a href="#" class="btn-outline">View All Articles</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="faq-inner">
+            <div class="section-header">
+                <div class="tag">FAQs</div>
+                <h2>Common Questions</h2>
+            </div>
+            <div class="faq-item">
+                <h3>What subjects does JoVE cover?</h3>
+            </div>
+            <div class="faq-item">
+                <h3>How do I get a subscription for my school?</h3>
+            </div>
+            <div class="faq-item">
+                <h3>Can I try before I buy?</h3>
+            </div>
+            <div class="faq-item">
+                <h3>Does JoVE work with my LMS?</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-logo">jove</div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms</a>
+                <a href="#">Contact</a>
+                <a href="#">Support</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
